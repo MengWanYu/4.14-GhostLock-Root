@@ -1,0 +1,14 @@
+--- patches/scripts-Makefile.orig	2026-11-27 00:05:49.620026500 +0800
++++ linux-4.14.186/scripts/Makefile	2026-11-27 00:05:54.408527900 +0800
+@@ -17,7 +17,10 @@
+ hostprogs-$(CONFIG_BUILDTIME_EXTABLE_SORT) += sortextable
+ hostprogs-$(CONFIG_ASN1)	 += asn1_compiler
+ hostprogs-$(CONFIG_MODULE_SIG)	 += sign-file
+-hostprogs-$(CONFIG_SYSTEM_TRUSTED_KEYRING) += extract-cert
++# y7s: 本机 MSYS2 OpenSSL 4.x 已删除 ENGINE API（libcrypto 里没有 ENGINE_by_id/ENGINE_init…），
++# extract-cert 链不上；该宿主工具只在 CONFIG_SYSTEM_TRUSTED_KEYS 非空时才会被执行，
++# 而目标 config 里是空串。用 SKIP_HOST_EXTRACT_CERT=1 跳过编译（不设则行为不变）。
++hostprogs-$(CONFIG_SYSTEM_TRUSTED_KEYRING) += $(if $(SKIP_HOST_EXTRACT_CERT),,extract-cert)
+ hostprogs-$(CONFIG_SYSTEM_EXTRA_CERTIFICATE) += insert-sys-cert
+ 
+ HOSTCFLAGS_sortextable.o = -I$(srctree)/tools/include

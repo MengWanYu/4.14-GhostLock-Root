@@ -1,0 +1,15 @@
+--- patches/netfilter-Makefile.orig	2026-11-27 08:59:32.959279400 +0800
++++ linux-4.14.186/net/netfilter/Makefile	2026-11-27 08:58:53.957278800 +0800
+@@ -134,7 +134,12 @@
+ obj-$(CONFIG_NETFILTER_XT_TARGET_REDIRECT) += xt_REDIRECT.o
+ obj-$(CONFIG_NETFILTER_XT_TARGET_SECMARK) += xt_SECMARK.o
+ obj-$(CONFIG_NETFILTER_XT_TARGET_TPROXY) += xt_TPROXY.o
++# y7s-adapt: NTFS 大小写不敏感，tarball 的 xt_TCPMSS.c（target 版）被 xt_tcpmss.c
++# （match 版）折叠覆盖。target 内容已抢救为 xt_tcpmss_target.c（tar -O 提取）。
++# 用组合对象保持 xt_TCPMSS.o 目标名不变。xt_DSCP/xt_HL/xt_RATEEST 同病但
++# CONFIG 未开，不需要处理。
+ obj-$(CONFIG_NETFILTER_XT_TARGET_TCPMSS) += xt_TCPMSS.o
++xt_TCPMSS-y := xt_tcpmss_target.o
+ obj-$(CONFIG_NETFILTER_XT_TARGET_TCPOPTSTRIP) += xt_TCPOPTSTRIP.o
+ obj-$(CONFIG_NETFILTER_XT_TARGET_TEE) += xt_TEE.o
+ obj-$(CONFIG_NETFILTER_XT_TARGET_TRACE) += xt_TRACE.o

@@ -1,0 +1,1 @@
+cmd_/g/Brands/vivo/Y系列/y7s-adapt/build/probe/offsetof.ko := ld.lld -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  -o /g/Brands/vivo/Y系列/y7s-adapt/build/probe/offsetof.ko /g/Brands/vivo/Y系列/y7s-adapt/build/probe/offsetof.o /g/Brands/vivo/Y系列/y7s-adapt/build/probe/offsetof.mod.o ;  true

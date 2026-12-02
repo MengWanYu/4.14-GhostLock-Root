@@ -1,0 +1,147 @@
+--- patches/gettimeofday.S.orig	2026-11-26 23:57:42.867899600 +0800
++++ linux-4.14.186/arch/arm64/kernel/vdso/gettimeofday.S	2026-11-27 07:08:04.904508800 +0800
+@@ -115,7 +115,7 @@
+ 9998:
+ 	.endm
+ 
+-	.macro clock_gettime_return, shift=0
++	.macro clock_gettime_return shift
+ 	.if \shift == 1
+ 	lsr	x11, x11, x12
+ 	.endif
+@@ -142,19 +142,18 @@
+ 
+ 	/* Compute the time of day. */
+ 1:	seqcnt_acquire
+-	syscall_check fail=4f
++	syscall_check 4f
+ 	ldr	x10, [vdso_data, #VDSO_CS_CYCLE_LAST]
+ 	/* w11 = cs_mono_mult, w12 = cs_shift */
+ 	ldp	w11, w12, [vdso_data, #VDSO_CS_MONO_MULT]
+ 	ldp	x13, x14, [vdso_data, #VDSO_XTIME_CLK_SEC]
+-	seqcnt_check fail=1b
++	seqcnt_check 1b
+ 
+-	get_nsec_per_sec res=x9
++	get_nsec_per_sec x9
+ 	lsl	x9, x9, x12
+ 
+-	get_clock_shifted_nsec res=x15, cycle_last=x10, mult=x11
+-	get_ts_realtime res_sec=x10, res_nsec=x11, \
+-		clock_nsec=x15, xtime_sec=x13, xtime_nsec=x14, nsec_to_sec=x9
++	get_clock_shifted_nsec x15, x10, x11
++	get_ts_realtime x10, x11, x15, x13, x14, x9
+ 
+ 	/* Convert ns to us. */
+ 	mov	x13, #1000
+@@ -206,84 +205,81 @@
+ 	ALIGN
+ realtime:
+ 	seqcnt_acquire
+-	syscall_check fail=syscall
++	syscall_check syscall
+ 	ldr	x10, [vdso_data, #VDSO_CS_CYCLE_LAST]
+ 	/* w11 = cs_mono_mult, w12 = cs_shift */
+ 	ldp	w11, w12, [vdso_data, #VDSO_CS_MONO_MULT]
+ 	ldp	x13, x14, [vdso_data, #VDSO_XTIME_CLK_SEC]
+-	seqcnt_check fail=realtime
++	seqcnt_check realtime
+ 
+ 	/* All computations are done with left-shifted nsecs. */
+-	get_nsec_per_sec res=x9
++	get_nsec_per_sec x9
+ 	lsl	x9, x9, x12
+ 
+-	get_clock_shifted_nsec res=x15, cycle_last=x10, mult=x11
+-	get_ts_realtime res_sec=x10, res_nsec=x11, \
+-		clock_nsec=x15, xtime_sec=x13, xtime_nsec=x14, nsec_to_sec=x9
+-	clock_gettime_return, shift=1
++	get_clock_shifted_nsec x15, x10, x11
++	get_ts_realtime x10, x11, x15, x13, x14, x9
++	clock_gettime_return 1
+ 
+ 	ALIGN
+ monotonic:
+ 	seqcnt_acquire
+-	syscall_check fail=syscall
++	syscall_check syscall
+ 	ldr	x10, [vdso_data, #VDSO_CS_CYCLE_LAST]
+ 	/* w11 = cs_mono_mult, w12 = cs_shift */
+ 	ldp	w11, w12, [vdso_data, #VDSO_CS_MONO_MULT]
+ 	ldp	x13, x14, [vdso_data, #VDSO_XTIME_CLK_SEC]
+ 	ldp	x3, x4, [vdso_data, #VDSO_WTM_CLK_SEC]
+-	seqcnt_check fail=monotonic
++	seqcnt_check monotonic
+ 
+ 	/* All computations are done with left-shifted nsecs. */
+ 	lsl	x4, x4, x12
+-	get_nsec_per_sec res=x9
++	get_nsec_per_sec x9
+ 	lsl	x9, x9, x12
+ 
+-	get_clock_shifted_nsec res=x15, cycle_last=x10, mult=x11
+-	get_ts_realtime res_sec=x10, res_nsec=x11, \
+-		clock_nsec=x15, xtime_sec=x13, xtime_nsec=x14, nsec_to_sec=x9
++	get_clock_shifted_nsec x15, x10, x11
++	get_ts_realtime x10, x11, x15, x13, x14, x9
+ 
+-	add_ts sec=x10, nsec=x11, ts_sec=x3, ts_nsec=x4, nsec_to_sec=x9
+-	clock_gettime_return, shift=1
++	add_ts x10, x11, x3, x4, x9
++	clock_gettime_return 1
+ 
+ 	ALIGN
+ monotonic_raw:
+ 	seqcnt_acquire
+-	syscall_check fail=syscall
++	syscall_check syscall
+ 	ldr	x10, [vdso_data, #VDSO_CS_CYCLE_LAST]
+ 	/* w11 = cs_raw_mult, w12 = cs_shift */
+ 	ldp	w12, w11, [vdso_data, #VDSO_CS_SHIFT]
+ 	ldp	x13, x14, [vdso_data, #VDSO_RAW_TIME_SEC]
+-	seqcnt_check fail=monotonic_raw
++	seqcnt_check monotonic_raw
+ 
+ 	/* All computations are done with left-shifted nsecs. */
+-	get_nsec_per_sec res=x9
++	get_nsec_per_sec x9
+ 	lsl	x9, x9, x12
+ 
+-	get_clock_shifted_nsec res=x15, cycle_last=x10, mult=x11
+-	get_ts_clock_raw res_sec=x10, res_nsec=x11, \
+-		clock_nsec=x15, nsec_to_sec=x9
++	get_clock_shifted_nsec x15, x10, x11
++	get_ts_clock_raw x10, x11, x15, x9
+ 
+-	add_ts sec=x10, nsec=x11, ts_sec=x13, ts_nsec=x14, nsec_to_sec=x9
+-	clock_gettime_return, shift=1
++	add_ts x10, x11, x13, x14, x9
++	clock_gettime_return 1
+ 
+ 	ALIGN
+ realtime_coarse:
+ 	seqcnt_acquire
+ 	ldp	x10, x11, [vdso_data, #VDSO_XTIME_CRS_SEC]
+-	seqcnt_check fail=realtime_coarse
+-	clock_gettime_return
++	seqcnt_check realtime_coarse
++	clock_gettime_return 0
+ 
+ 	ALIGN
+ monotonic_coarse:
+ 	seqcnt_acquire
+ 	ldp	x10, x11, [vdso_data, #VDSO_XTIME_CRS_SEC]
+ 	ldp	x13, x14, [vdso_data, #VDSO_WTM_CLK_SEC]
+-	seqcnt_check fail=monotonic_coarse
++	seqcnt_check monotonic_coarse
+ 
+ 	/* Computations are done in (non-shifted) nsecs. */
+-	get_nsec_per_sec res=x9
+-	add_ts sec=x10, nsec=x11, ts_sec=x13, ts_nsec=x14, nsec_to_sec=x9
+-	clock_gettime_return
++	get_nsec_per_sec x9
++	add_ts x10, x11, x13, x14, x9
++	clock_gettime_return 0
+ 
+ 	ALIGN
+ syscall: /* Syscall fallback. */

@@ -1,0 +1,42 @@
+# ---- artifacts stripped from the release branch ----
+# build outputs / packaged images
+*.ko
+*.o
+*.mod.c
+*.mod
+*.order
+*.symvers
+*.img
+*.tar.xz
+*.zip
+*.apk
+*.so
+*.elf
+*.sym
+*.b64
+*.bin
+# device-side runtime output
+*.out
+*.log
+*.state
+*.marks
+# captured evidence / dumps (device-specific, can contain IMEI & vendor blobs)
+dumps/
+kernel/
+refs/
+bin/
+build/linux-4.14.186/
+build/ndk*/
+build/msys*/
+build/gradle*/
+build/jdk*/
+build/*-build/
+
+# 工作日志与取证记录不入库
+notes/
+build/logs/
+build/dev_symtab.txt
+build/ptrace_test
+build/ksu-src/*_syms.txt
+build/pslice_*.txt
+build/slice_*.txt

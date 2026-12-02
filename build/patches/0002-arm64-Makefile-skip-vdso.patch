@@ -1,0 +1,14 @@
+--- patches/Makefile.arm64.orig	2026-11-26 23:58:20.137398400 +0800
++++ linux-4.14.186/arch/arm64/Makefile	2026-11-26 23:58:24.343899000 +0800
+@@ -156,7 +156,10 @@
+ # asm-offsets.h is built in prepare0, for which archprepare is a dependency.
+ # Therefore we need to generate the header after prepare0 has been made, hence
+ # this hack.
+-prepare: vdso_prepare
++# y7s: 4.14 的 vdso asm 用了 GNU as 的 keyword macro 参数（seqcnt_check fail=xxx 等），
++# LLVM 集成汇编器不支持；本机无 aarch64 GNU binutils。vdso 与外部模块编译无关，
++# 故在 SKIP_VDSO_ASSEMBLY=1 时跳过这一步（不设该变量时行为不变）。
++prepare: $(if $(SKIP_VDSO_ASSEMBLY),,vdso_prepare)
+ vdso_prepare: prepare0
+ 	$(Q)$(MAKE) $(build)=arch/arm64/kernel/vdso include/generated/vdso-offsets.h
+ endif

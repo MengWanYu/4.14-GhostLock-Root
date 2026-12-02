@@ -1,0 +1,1 @@
+cmd_/g/Brands/vivo/Y系列/y7s-adapt/build/p84c/p84c_flip.ko := ld.lld -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  -o /g/Brands/vivo/Y系列/y7s-adapt/build/p84c/p84c_flip.ko /g/Brands/vivo/Y系列/y7s-adapt/build/p84c/p84c_flip.o /g/Brands/vivo/Y系列/y7s-adapt/build/p84c/p84c_flip.mod.o ;  true

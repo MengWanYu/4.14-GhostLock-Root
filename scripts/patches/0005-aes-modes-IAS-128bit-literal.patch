@@ -1,0 +1,19 @@
+--- patches/aes-modes.orig.S	2026-11-27 08:13:37.375285100 +0800
++++ linux-4.14.186/arch/arm64/crypto/aes-modes.S	2026-11-27 07:32:27.854779700 +0800
+@@ -297,7 +297,15 @@
+ 	eor		v1.16b, v1.16b, v3.16b
+ 	st1		{v0.16b-v1.16b}, [x0], #32
+ #else
+-	ldr		q8, =0x30000000200000001	/* addends 1,2,3[,0] */
++	/* y7s-adapt: GNU as 128-bit literal (ldr q8, =0x30000000200000001) is
++	 * rejected by the clang integrated assembler; rebuild the same vector
++	 * of addends (4s lanes 1,2,3,0) with movz/movk + INS.  x7 is scratch
++	 * in this 4x path (the 2x path clobbers it freely as well). */
++	movz	x7, #1
++	movk	x7, #2, lsl #32
++	mov	v8.d[0], x7
++	movz	x7, #3
++	mov	v8.d[1], x7			/* addends 1,2,3[,0] */
+ 	dup		v7.4s, w8
+ 	mov		v0.16b, v4.16b
+ 	add		v7.4s, v7.4s, v8.4s

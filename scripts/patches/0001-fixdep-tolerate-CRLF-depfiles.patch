@@ -1,0 +1,22 @@
+--- patches/fixdep.c.orig	2026-11-26 23:51:05.122064700 +0800
++++ linux-4.14.186/scripts/basic/fixdep.c	2026-11-26 23:55:18.504557400 +0800
+@@ -322,13 +322,16 @@
+ 	int is_first_dep = 0;
+ 
+ 	while (m < end) {
+-		/* Skip any "white space" */
+-		while (m < end && (*m == ' ' || *m == '\\' || *m == '\n'))
++		/* Skip any "white space" (y7s: also CR — Windows clang writes CRLF depfiles) */
++		while (m < end && (*m == ' ' || *m == '\\' || *m == '\n' || *m == '\r'))
+ 			m++;
+ 		/* Find next "white space" */
+ 		p = m;
+-		while (p < end && *p != ' ' && *p != '\\' && *p != '\n')
++		while (p < end && *p != ' ' && *p != '\\' && *p != '\n' && *p != '\r')
+ 			p++;
++		/* y7s: CRLF 依赖文件末尾的 \r\n 会让这里出现空 token，直接结束 */
++		if (p == m)
++			break;
+ 		/* Is the token we found a target name? */
+ 		is_target = (*(p-1) == ':');
+ 		/* Don't write any target names into the dependency file */

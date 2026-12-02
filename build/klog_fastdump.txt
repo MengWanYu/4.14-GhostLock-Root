@@ -1,0 +1,155 @@
+>[ 1145.570643]  (1)[5:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x661, adc_result=1435
+<7>[ 1145.570873]  (1)[5:kworker/u16:0]BATTERY_LIB: battery_lib_get_tbat: tbat=363,res=[59397,59397],ntc_volt=[1438,1435],vol_cali=3,fg_r_value=50,fg_meter_res_value=100,
+<3>[ 1145.612070]  (2)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[ 1145.617875] -(0)[7861:y7s7858]PSYL: psl_thd_wakeup: 
+<6>[ 1145.617920]  (1)[289:psl_thd]PSYL: power_supply_lite_change: [103]
+<7>[ 1145.620179]  (2)[289:psl_thd]CHARGE: charge_get_status_ex: charge status_ex=1
+<6>[ 1145.621869]  (3)[289:psl_thd]vbat_out_old=43550, vthr=673, T_curr=456, vbat_out=43605
+<6>[ 1145.621886]  (3)[289:psl_thd]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x673f, adc_result=4361
+<6>[ 1145.624318]  (2)[289:psl_thd]vbat_out_old=43570, vthr=673, T_curr=456, vbat_out=43625
+<6>[ 1145.624334]  (2)[289:psl_thd]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x6747, adc_result=4363
+<7>[ 1145.624345]  (2)[289:psl_thd]VOTER: vote: VINDPM: RUNNING_VOTER,1 same vote on of val=4600
+<7>[ 1145.624350]  (2)[289:psl_thd]VOTER: vote: VINDPM: RUNNING_VOTER,1 Ignoring similar vote on of val=4600
+<6>[ 1145.624887]  (2)[289:psl_thd]BQ25601D: bq25601d_hw_component_detect: pn=0x02,ic_exist=1
+<3>[ 1145.624901]  (2)[289:psl_thd]CHARGE: charge_check: chg_time=1138s,usb_present=1,chg_type=[4,4],type_detect_done=1,chg_type_rerun=0,usb_try_enumerate=1,force_drop_hv=0,camera_running=0,parallel_exist_real=1
+<6>[ 1145.624911]  (2)[289:psl_thd]PSYL: power_supply_lite_change: [104]
+<3>[ 1145.624917]  (2)[289:psl_thd]PSYL: main_io_running: do nothing
+<6>[ 1145.625280]  (3)[289:psl_thd]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x663, adc_result=1437
+<7>[ 1145.625531]  (3)[289:psl_thd]BATTERY_LIB: battery_lib_get_tbat: tbat=362,res=[59679,59679],ntc_volt=[1441,1437],vol_cali=4,fg_r_value=50,fg_meter_res_value=100,
+<6>[ 1145.629589]  (3)[289:psl_thd]vbat_out_old=43570, vthr=673, T_curr=456, vbat_out=43625
+<7>[ 1145.629609]  (3)[289:psl_thd]METER: read_r_by_v: [0] R(79,78), V(4363,4351)
+<7>[ 1145.629615]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,17
+<7>[ 1145.629618]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,17
+<7>[ 1145.629622]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,17
+<7>[ 1145.629626]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,17
+<7>[ 1145.629629]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,17
+<7>[ 1145.629633]  (3)[289:psl_thd]METER: compensate_battery_voltage: 4363,4380,79,19
+<3>[ 1145.629644]  (3)[289:psl_thd]METER: meter_running: t=362,i=1990,c=[-2,-1,-10500],v=[4382,4382,4363,4382],d=[0,100,100],q=[1050,4552]
+<3>[ 1145.630721]  (2)[289:psl_thd]CHARGE: charge_ffc_adjust: ffc is disable, or not trigger engine
+<6>[ 1145.630736]  (2)[289:psl_thd]PSYL: power_supply_lite_change: [105]
+<6>[ 1145.632456]  (3)[289:psl_thd]vbat_out_old=43560, vthr=673, T_curr=456, vbat_out=43615
+<7>[ 1145.632472]  (3)[289:psl_thd]PSYL: get_average_value: type[0]=4362 sum=26175, max=4364, min=4360
+<7>[ 1145.633052]  (3)[289:psl_thd]BATTERY_LIB: battery_lib_get_tbat: tbat=363,res=[59397,59397],ntc_volt=[1438,1436],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+<7>[ 1145.633059]  (3)[289:psl_thd]PSYL: get_average_value: type[1]=363 sum=2179, max=364, min=363
+<7>[ 1145.633094]  (3)[289:psl_thd]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=446,res=41468,volt=173,vcri1=1653,res_prev=42675,res_next=40904,t_prev=44,t_next=45
+<7>[ 1145.633127]  (3)[289:psl_thd]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=359,res=60867,volt=243,vcri1=1653,res_prev=63167,res_next=50677,t_prev=35,t_next=40
+<3>[ 1145.633879]  (3)[289:psl_thd]BATTERY: battery_collect: avgvbat=(4362),vbat=(4362),current=(1540),tbat=(363),tboard=(446),soc=(100),vchr=(4600),ctype=(4),coulomb(-2),zcv=(4382),npzcv=(4363),nppoint=(100)
+<6>[ 1145.634410]  (3)[289:psl_thd]CHARGE: charge_get_status: charge status=1,full_suspend=0,val=1
+<6>[ 1145.634422]  (3)[289:psl_thd]PSYL: power_supply_lite_change: [106]
+<6>[ 1145.634951]  (3)[289:psl_thd]CHARGE: charge_get_status: charge status=1,full_suspend=0,val=1
+<6>[ 1145.634964]  (3)[289:psl_thd]CMS: cms_health_convert_warning: cms health convert warning=0x0,health=0x0
+<6>[ 1145.634972]  (3)[289:psl_thd]BATTERY: battery_100percent_track: ui_soc=100,reset(0)
+<5>[ 1145.634988] -(3)[289:psl_thd]mt6358_misc: mtk_rtc_get_spare_register: cmd[0], get rg[0x2a, 0xff , 8] = 0x64
+<5>[ 1145.634995] -(3)[289:psl_thd]mt6358_misc: mtk_rtc_set_spare_register: cmd[0], set rg[0x2a, 0xff , 8] = 0x64
+<5>[ 1145.635014]  (3)[289:psl_thd][fg_set_rtc_ui_soc] rtc_ui_soc 100 spare3_reg 0x64 new_spare3_reg 0x64
+<3>[ 1145.635023]  (3)[289:psl_thd]BATTERY: battery_update: status(1),health(1),capacity(100),vbat(4362),ibat(1540),tbat(363),tboard(446),vchg(4600),ctype(4),warning(0)
+<7>[ 1145.635038]  (3)[289:psl_thd]VOTER: vote: CHG_DISABLE: KEEP_CHG_SOC_VOTER,3 same vote off of val=0
+<7>[ 1145.635043]  (3)[289:psl_thd]VOTER: vote: CHG_DISABLE: KEEP_CHG_SOC_VOTER,3 Ignoring similar vote off of val=0
+<7>[ 1145.635050]  (3)[289:psl_thd]VOTER: vote: CHG_SUSPEND: KEEP_CHG_SOC_VOTER,5 same vote off of val=0
+<7>[ 1145.635054]  (3)[289:psl_thd]VOTER: vote: CHG_SUSPEND: KEEP_CHG_SOC_VOTER,5 Ignoring similar vote off of val=0
+<6>[ 1145.635058]  (3)[289:psl_thd]CHARGE: charge_keep_chg_soc: 0.0,keep_chg_soc=100,soc=100
+<6>[ 1145.635065]  (3)[289:psl_thd]PSYL: power_supply_lite_change: [107]
+<6>[ 1145.635596]  (3)[289:psl_thd]CHARGE: charge_get_status: charge status=1,full_suspend=0,val=1
+<6>[ 1145.635607]  (3)[289:psl_thd]CHARGE: charge_dump_votables: 
+<3>[ 1145.635614]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:FV, effective_result:(0,4430) =====
+<3>[ 1145.635621]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=1,value=4430
+<3>[ 1145.635628]  (3)[289:psl_thd]VOTER: get_votable_info: FFC_VOTER:enable=0,value=0
+<3>[ 1145.635635]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:FCC, effective_result:(1,1448) =====
+<3>[ 1145.635641]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=0
+<3>[ 1145.635647]  (3)[289:psl_thd]VOTER: get_votable_info: USER_SET_INBAT_VOTER:enable=1,value=1448
+<3>[ 1145.635653]  (3)[289:psl_thd]VOTER: get_votable_info: RERUN_VOTER:enable=0,value=0
+<3>[ 1145.635659]  (3)[289:psl_thd]VOTER: get_votable_info: POWER_DETECT_VOTER:enable=0,value=0
+<3>[ 1145.635666]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:ICL, effective_result:(0,500) =====
+<3>[ 1145.635672]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=0
+<3>[ 1145.635678]  (3)[289:psl_thd]VOTER: get_votable_info: USER_SET_INPUT_VOTER:enable=0,value=0
+<3>[ 1145.635684]  (3)[289:psl_thd]VOTER: get_votable_info: RERUN_VOTER:enable=1,value=500
+<3>[ 1145.635690]  (3)[289:psl_thd]VOTER: get_votable_info: POWER_DETECT_VOTER:enable=0,value=0
+<3>[ 1145.635698]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:ITERM, effective_result:(0,256) =====
+<3>[ 1145.635704]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=1,value=256
+<3>[ 1145.635710]  (3)[289:psl_thd]VOTER: get_votable_info: FFC_VOTER:enable=0,value=0
+<3>[ 1145.635716]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:VINDPM, effective_result:(1,4600) =====
+<3>[ 1145.635723]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=4500
+<3>[ 1145.635729]  (3)[289:psl_thd]VOTER: get_votable_info: RUNNING_VOTER:enable=1,value=4600
+<3>[ 1145.635735]  (3)[289:psl_thd]VOTER: get_votable_info: POWER_DETECT_VOTER:enable=0,value=0
+<3>[ 1145.635742]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:SUB_CHG_DISABLE, effective_result:(0,1) =====
+<3>[ 1145.635748]  (3)[289:psl_thd]VOTER: get_votable_info: SUB_FOLLOW_VOTER:enable=0,value=0
+<3>[ 1145.635754]  (3)[289:psl_thd]VOTER: get_votable_info: SUB_FCC_LOW_VOTER:enable=1,value=1
+<3>[ 1145.635760]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=1,value=1
+<3>[ 1145.635766]  (3)[289:psl_thd]VOTER: get_votable_info: SUB_HW_DETECT_VOTER:enable=0,value=0
+<3>[ 1145.635773]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:SUB_CHG_SUSPEND, effective_result:(0,0) =====
+<3>[ 1145.635779]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=0
+<3>[ 1145.635784]  (3)[289:psl_thd]VOTER: get_votable_info: SUB_FOLLOW_VOTER:enable=0,value=0
+<3>[ 1145.635790]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:CHG_DISABLE, effective_result:(0,0) =====
+<3>[ 1145.635796]  (3)[289:psl_thd]VOTER: get_votable_info: USER_CTRL_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635802]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=0
+<3>[ 1145.635807]  (3)[289:psl_thd]VOTER: get_votable_info: BSP_CTRL_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635813]  (3)[289:psl_thd]VOTER: get_votable_info: KEEP_CHG_SOC_VOTER:enable=0,value=0
+<3>[ 1145.635819]  (3)[289:psl_thd]VOTER: get_votable_info: USER_SET_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635825]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:CHG_SUSPEND, effective_result:(0,0) =====
+<3>[ 1145.635831]  (3)[289:psl_thd]VOTER: get_votable_info: DEFAULT_VOTER:enable=0,value=0
+<3>[ 1145.635836]  (3)[289:psl_thd]VOTER: get_votable_info: DCHG_CTRL_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635842]  (3)[289:psl_thd]VOTER: get_votable_info: BSP_CTRL_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635848]  (3)[289:psl_thd]VOTER: get_votable_info: CHG_FULL_SUSPEND_VOTER:enable=0,value=0
+<3>[ 1145.635854]  (3)[289:psl_thd]VOTER: get_votable_info: USER_CTRL_CHG_VOTER:enable=0,value=0
+<3>[ 1145.635860]  (3)[289:psl_thd]VOTER: get_votable_info: KEEP_CHG_SOC_VOTER:enable=0,value=0
+<3>[ 1145.635866]  (3)[289:psl_thd]VOTER: get_votable_info: RECHG_VOTER:enable=0,value=0
+<3>[ 1145.635873]  (3)[289:psl_thd]VOTER: get_votable_info: ===== votable name:TCPC_ROLE, effective_result:(-22,0) =====
+<31>[ 1145.642531]  (3)[400:logd.regulator]logd: loading : 0.0
+<3>[ 1145.730283]  (3)[289:psl_thd]CHARGE: charge_dump: [0x00]=0x48,[0x01]=0x01,[0x02]=0x01,[0x03]=0x16,[0x04]=0x16,[0x05]=0x33,[0x06]=0x92,[0x07]=0x95,[0x08]=0x03,[0x09]=0x44,[0x0a]=0x73,[0x0b]=0x36,[0x0c]=0x00,[0x0d]=0x94,[0x0e]=0x66,[0x0f]=0x67,[0x10]=0x52,[0x11]=0x94,[0x12]=0x00,[0x13]=0x88,[0x14]=0x1f,
+<4>[ 1145.732058]  (2)[9354:FinalizerDaemon]audit: audit_lost=855 audit_rate_limit=5 audit_backlog_limit=64
+<3>[ 1145.732070]  (2)[9354:FinalizerDaemon]audit: rate limit exceeded
+<6>[ 1145.743638]  (1)[289:psl_thd]CHARGE: charge_dump: [0x00]=0x04,[0x01]=0x06,[0x02]=0x80,[0x03]=0x43,[0x04]=0x90,[0x05]=0x87,[0x06]=0xe7,[0x07]=0x4c,[0x08]=0xa4,[0x09]=0x00,[0x0a]=0xc3,[0x0b]=0x11,
+<3>[ 1145.743655]  (1)[289:psl_thd]VOTER: get_votable_info: ===== votable name:USER_IBAT, effective_result:(10,33) =====
+<3>[ 1145.743662]  (1)[289:psl_thd]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+<3>[ 1145.743667]  (1)[289:psl_thd]VOTER: get_votable_info: WEIXIN_CALLING_EVENT:enable=0,value=0
+<3>[ 1145.743673]  (1)[289:psl_thd]VOTER: get_votable_info: SWITCH_EVENT:enable=0,value=0
+<3>[ 1145.743679]  (1)[289:psl_thd]VOTER: get_votable_info: FBON_EVENT:enable=0,value=0
+<3>[ 1145.743684]  (1)[289:psl_thd]VOTER: get_votable_info: ABNORMAL_EVENT:enable=0,value=0
+<3>[ 1145.743691]  (1)[289:psl_thd]VOTER: get_votable_info: DCHG_NTC_EVENT:enable=0,value=0
+<3>[ 1145.743696]  (1)[289:psl_thd]VOTER: get_votable_info: DEBUGFS_EVENT:enable=0,value=0
+<3>[ 1145.743702]  (1)[289:psl_thd]VOTER: get_votable_info: USBID_WATER_EVENT:enable=0,value=0
+<3>[ 1145.743707]  (1)[289:psl_thd]VOTER: get_votable_info: USB_CONN_HEAT_EVENT:enable=0,value=0
+<3>[ 1145.743713]  (1)[289:psl_thd]VOTER: get_votable_info: NORMAL_CHARGE:enable=1,value=70
+<3>[ 1145.743719]  (1)[289:psl_thd]VOTER: get_votable_info: INTELL_CHARGE:enable=1,value=33
+<3>[ 1145.743724]  (1)[289:psl_thd]VOTER: get_votable_info: FIXED_CHARGE:enable=0,value=0
+<3>[ 1145.743730]  (1)[289:psl_thd]VOTER: get_votable_info: DISABLE_CHARGE:enable=0,value=0
+<3>[ 1145.743736]  (1)[289:psl_thd]VOTER: get_votable_info: DCHG_ADAPTER_COOLDOWN_CHARGE:enable=0,value=0
+<3>[ 1145.743742]  (1)[289:psl_thd]VOTER: get_votable_info: DCHG_CABLER_CURRENTDOWN_CHARGE:enable=0,value=0
+<3>[ 1145.743748]  (1)[289:psl_thd]VOTER: get_votable_info: EX_FG_FAKE_BATT_ID_START:enable=0,value=0
+<3>[ 1145.743755]  (1)[289:psl_thd]VOTER: get_votable_info: ===== votable name:USER_INPUT, effective_result:(4,100) =====
+<3>[ 1145.743760]  (1)[289:psl_thd]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+<3>[ 1145.743766]  (1)[289:psl_thd]VOTER: get_votable_info: WEIXIN_CALLING_EVENT:enable=0,value=0
+<3>[ 1145.743772]  (1)[289:psl_thd]VOTER: get_votable_info: SWITCH_EVENT:enable=0,value=0
+<3>[ 1145.743777]  (1)[289:psl_thd]VOTER: get_votable_info: FBON_EVENT:enable=0,value=0
+<3>[ 1145.743783]  (1)[289:psl_thd]VOTER: get_votable_info: NORMAL_CHARGE:enable=1,value=100
+<3>[ 1145.743788]  (1)[289:psl_thd]VOTER: get_votable_info: INTELL_CHARGE:enable=0,value=0
+<3>[ 1145.743794]  (1)[289:psl_thd]VOTER: get_votable_info: FIXED_CHARGE:enable=0,value=0
+<6>[ 1145.743828]  (1)[289:psl_thd]PSYL: psl_thd: wait event, psy_lite_map(0x17e), sleep(0)
+<6>[ 1145.743835]  (3)[286:kworker/u16:3]FUELSUMMARY: fex_running: scene:1
+<7>[ 1145.744398]  (1)[286:kworker/u16:3]BATTERY_LIB: battery_lib_get_tbat: tbat=363,res=[59491,59491],ntc_volt=[1439,1436],vol_cali=3,fg_r_value=50,fg_meter_res_value=100,
+<6>[ 1145.746939]  (1)[286:kworker/u16:3]vbat_out_old=43530, vthr=673, T_curr=456, vbat_out=43585
+<6>[ 1145.746964]  (1)[286:kworker/u16:3]FUELSUMMARY: fex_running: scene:2
+<3>[ 1145.761987]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 0 1 motion:0
+<3>[ 1145.911980]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 0 1 motion:0
+<6>[ 1146.038696]  (0)[250:disp_idlemgr]disp ddp_clk_disable_unprepare mtcmos refcnt 0x0
+<3>[ 1146.061998]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 0 1 motion:0
+<5>[ 1146.103388]  (6)[2756:gw-schedule-poo][Thermal/TZ/BTS]T_AP=44000
+<3>[ 1146.212051]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[ 1146.289960]  (4)[1475:AlarmManager]alarm_dev: alarm 2 set 1190.563000000
+<5>[ 1146.289981] -(4)[1475:AlarmManager]alarmtimer_enqueue, 1190563000000
+<5>[ 1146.290008]  (4)[1475:AlarmManager]alarm_dev: alarm 3 set 1166.942000000
+<5>[ 1146.306294]  (2)[9121:kworker/2:2]MTP, <do_monitor_work(), 1817> IN <33 63 0 0 33 33 63 0 0 >
+<5>[ 1146.306319]  (2)[9121:kworker/2:2]MTP, <do_monitor_work(), 1824> OUT <32 63 0 0 33 32 63 0 0 >
+<6>[ 1146.338193]  (7)[59:kworker/7:1]usb_state<CONFIGURED>
+<5>[ 1146.347468]  (0)[7694:Binder:1339_16]alarm_dev: alarm 2 set 1151.340000000
+<5>[ 1146.347482] -(0)[7694:Binder:1339_16]alarmtimer_enqueue, 1151340000000
+<3>[ 1146.361984]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[ 1146.363411]  (0)[1664:Binder:1339_4]alarm_dev: alarm 2 set 1151.340000000
+<5>[ 1146.363424] -(0)[1664:Binder:1339_4]alarmtimer_enqueue, 1151340000000
+<6>[ 1146.409354]  (7)[9407:main]do_mount pid:9407 comm:main mount /mnt/user/0 at //storage, flags:20480
+<5>[ 1146.428449]  (3)[1664:Binder:1339_4]alarm_dev: alarm 2 set 1190.563000000
+<5>[ 1146.428473] -(3)[1664:Binder:1339_4]alarmtimer_enqueue, 1190563000000
+<5>[ 1146.428574] -(3)[1664:Binder:1339_4]alarmtimer_enqueue, 1166340000000
+<4>[ 1146.434614] -(1)[7973:kworker/u16:1]mt635x_auxadc_read_raw: 8 callbacks suppressed
+<6>[ 1146.434631]  (1)[7973:kworker/u16:1]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x5fd, adc_result=673
+<3>[ 1146.511982]  (0)[202:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 0 1 motion:0

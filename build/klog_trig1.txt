@@ -1,0 +1,134 @@
+ angle:0 -1 1 motion:0
+<6>[  610.274220]  (2)[8020:g4y7s_w20][mtk_net][rtnl_lock]There is no process hold rtnl lock
+<5>[  610.274531]  (5)[343:kworker/u16:5][Thermal/TZ/BTS]T_AP=41000
+<6>[  610.274698]  (0)[290:kworker/u16:4]mt635x-auxadc mt635x-auxadc: name:VCORE_TEMP, channel=4, adc_out=0x5cb, adc_result=651
+<6>[  610.275110]  (1)[5:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:VGPU_TEMP, channel=4, adc_out=0x5c4, adc_result=648
+<6>[  610.275542]  (0)[117:kworker/u16:1]mt635x-auxadc mt635x-auxadc: name:VPROC_TEMP, channel=4, adc_out=0x5c5, adc_result=649
+<3>[  610.321218]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  610.370644]  (0)[117:kworker/u16:1]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x607, adc_result=678
+<3>[  610.471206]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<3>[  610.621179]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<3>[  610.771204]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[  610.818288]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <33 63 0 0 33 33 63 0 0 >
+<5>[  610.818304]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <32 63 0 0 33 32 63 0 0 >
+<3>[  610.921222]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<3>[  611.071242]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<3>[  611.221181]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<4>[  611.278290] -(4)[0:swapper/4][name:bc&]tick broadcast enter counter cpu: 468, 1065, 0, 0, 367, 135, 0, 0, success counter cpu: 79, 118, 0, 0, 50, 24, 0, 0, fail counter cpu: 0, 0, 0, 0, 0, 0, 0, 0, interrupt counter cpu: 149, 175, 0, 0, 75, 63, 0, 0, o: , p: , f: 4, t:  611276000000, 611276000000, 611276000000, 611276000000, 611272000000, 611276000000, 611276000000, 611276000000,
+<5>[  611.298327]  (4)[5:kworker/u16:0][Thermal/TZ/BTS]T_AP=41000
+<6>[  611.298665]  (0)[117:kworker/u16:1]mt635x-auxadc mt635x-auxadc: name:VGPU_TEMP, channel=4, adc_out=0x5c3, adc_result=648
+<6>[  611.299088]  (4)[5:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:VPROC_TEMP, channel=4, adc_out=0x5c4, adc_result=648
+<6>[  611.299497]  (4)[343:kworker/u16:5]mt635x-auxadc mt635x-auxadc: name:VCORE_TEMP, channel=4, adc_out=0x5ca, adc_result=651
+<5>[  611.311148]  (2)[609:mtkPowerMsgHdl][Power/PPM] (0x90)(-1)(0)(0-7)(0)(0)(6)(6) (3)(3)(2)(2) 
+<6>[  611.313328]  (2)[770:VSyncThread_0]disp ddp_clk_prepare_enable mtcmos refcnt 0x1
+<6>[  611.356625]  (6)[8280:main]do_mount pid:8280 comm:main mount /mnt/user/0 at //storage, flags:20480
+<6>[  611.356815]  (6)[8280:main]do_mount pid:8280 comm:main mount tmpfs at //data, flags:14
+<6>[  611.356942]  (6)[8280:main]do_mount pid:8280 comm:main mount tmpfs at //user, flags:14
+<6>[  611.357009]  (6)[8280:main]do_mount pid:8280 comm:main mount tmpfs at //user_de, flags:14
+<6>[  611.357228]  (6)[8280:main]do_mount pid:8280 comm:main mount /data_mirror/data_de/null/0/me.weishu.kernelsu at 0/me.weishu.kernelsu, flags:20480
+<6>[  611.357302]  (6)[8280:main]do_mount pid:8280 comm:main mount /data_mirror/data_ce/null/0/me.weishu.kernelsu at //me.weishu.kernelsu, flags:20480
+<6>[  611.357351]  (6)[8280:main]do_mount pid:8280 comm:main mount /data_mirror/data_de/null/0/com.google.android.gms at 0/com.google.android.gms, flags:20480
+<6>[  611.357395]  (6)[8280:main]do_mount pid:8280 comm:main mount /data_mirror/data_ce/null/0/com.google.android.gms at //com.google.android.gms, flags:20480
+<6>[  611.357552]  (6)[8280:main]do_mount pid:8280 comm:main mount tmpfs at profiles/cur, flags:14
+<6>[  611.357668]  (6)[8280:main]do_mount pid:8280 comm:main mount /data_mirror/cur_profiles/0/me.weishu.kernelsu at 0/me.weishu.kernelsu, flags:20480
+<3>[  611.371180]  (4)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  611.396385]  (1)[343:kworker/u16:5]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x604, adc_result=676
+<4>[  611.483061]  (0)[0:swapper/0][name:spm&]Power/swap IdleBus26m: No enter --- IdleSyspll: No enter --- IdleDram: No enter --- 
+<4>[  611.483086]  (0)[0:swapper/0][mcdi]mcdi cpu: 456, 1011, 6, 0, 380, 141, 0, 0, cluster : 0, pause = 0, multi core = 0, latency = 0, residency = 0, last core = 0, avail cpu = 00ff, cluster = 0001, enabled = 1, max_s_state = 5, system_idle_hint = 00000000
+<3>[  611.521180]  (4)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<4>[  611.556293]  (3)[8280:weishu.kernelsu]audit: audit_lost=471 audit_rate_limit=5 audit_backlog_limit=64
+<3>[  611.556310]  (3)[8280:weishu.kernelsu]audit: rate limit exceeded
+<6>[  611.606586]  (2)[248:disp_idlemgr]disp ddp_clk_disable_unprepare mtcmos refcnt 0x0
+<6>[  611.639125]  (3)[623:HwBinder:504_2]disp ddp_clk_prepare_enable mtcmos refcnt 0x1
+<3>[  611.671229]  (0)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  611.734659]  (0)[248:disp_idlemgr]disp ddp_clk_disable_unprepare mtcmos refcnt 0x0
+<3>[  611.821231]  (0)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[  611.842362]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <33 63 0 0 33 33 63 0 0 >
+<5>[  611.842381]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <32 63 0 0 33 32 63 0 0 >
+<3>[  611.971218]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  612.066259]  (0)[126:kworker/0:1]CMS: cms_main_work: ===============cms_v2===============
+<6>[  612.066635]  (0)[126:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x673, adc_result=1451
+<7>[  612.066942]  (0)[126:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=358,res=[60822,60822],ntc_volt=[1453,1451],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+<5>[  612.068277]  (0)[126:kworker/0:1][MDRT_ADC] OLD = 0x2aa9, NOW = 0x2a91, CNT = 0
+<6>[  612.068609]  (0)[126:kworker/0:1]vbat_out_old=43600, vthr=676, T_curr=438, vbat_out=43650
+<6>[  612.068622]  (0)[126:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x675f, adc_result=4365
+<6>[  612.069711]  (0)[126:kworker/0:1]CHARGE: charge_get_status: charge status=1,full_suspend=0,val=1
+<6>[  612.069726]  (0)[126:kworker/0:1]CMS: cms_check_charge_timeout: Charging stop timing
+<6>[  612.069735]  (0)[126:kworker/0:1]CMS: cms_check_high_temp_chg_cur_control: ### htccc volt_now = 4383000,temp_now = 35 ###
+<5>[  612.069744]  (0)[126:kworker/0:1][read_boot_battery_plug_out_status] rtc_invalid 1 plugout 1 bat_plug_out_time 31 sp3:0x64 pl:1 1
+<6>[  612.069750]  (0)[126:kworker/0:1]BATTERY_LIB: battery_lib_get_plug_status: battery plugout=1,plugout_time=31
+<7>[  612.069762]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: ABNORMAL_EVENT,0 same vote off of val=0
+<7>[  612.069766]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: ABNORMAL_EVENT,0 Ignoring similar vote off of val=0
+<7>[  612.069770]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: EX_FG_FAKE_BATT_ID_START,1 same vote off of val=0
+<7>[  612.069774]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: EX_FG_FAKE_BATT_ID_START,1 Ignoring similar vote off of val=0
+<7>[  612.069813]  (0)[126:kworker/0:1]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=367,res=58849,volt=236,vcri1=1653,res_prev=63167,res_next=50677,t_prev=35,t_next=40
+<7>[  612.069817]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: USB_CONN_HEAT_EVENT,2 same vote off of val=0
+<7>[  612.069821]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: USB_CONN_HEAT_EVENT,2 Ignoring similar vote off of val=0
+<4>[  612.069826]  (0)[126:kworker/0:1]CMS: cms_check_usb_connecter_protect: usb_connecter_protect_enable=0x1, usbid_mv=1800mV, batt_temp=358, usb_conn_temp=367. (batt_temp=[260,8888],usb_conn_temp=[670,620]). usb_conn_heat_protect_count=0
+<6>[  612.071540]  (0)[126:kworker/0:1]vbat_out_old=43580, vthr=677, T_curr=432, vbat_out=43629
+<6>[  612.071554]  (0)[126:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x6752, adc_result=4363
+<6>[  612.078267]  (0)[126:kworker/0:1]vbat_out_old=43630, vthr=677, T_curr=432, vbat_out=43679
+<6>[  612.078289]  (0)[126:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x676e, adc_result=4368
+<6>[  612.080157]  (0)[126:kworker/0:1]vbat_out_old=43580, vthr=676, T_curr=438, vbat_out=43630
+<6>[  612.080379]  (0)[126:kworker/0:1]CMS: cms_get_step_charge_current: ### step batt_scale = 70,volt = 4364666,r_comp = 0,last_step = 1 ###
+<7>[  612.080391]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: NORMAL_CHARGE,3 same vote on of val=70
+<7>[  612.080395]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: NORMAL_CHARGE,3 Ignoring similar vote on of val=70
+<7>[  612.080400]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: NORMAL_CHARGE,0 same vote on of val=100
+<7>[  612.080403]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: NORMAL_CHARGE,0 Ignoring similar vote on of val=100
+<6>[  612.080409]  (0)[126:kworker/0:1]CMS: cms_check_normal_charge_current: normal charge,input_scale:100, batt_scale:70. (2: 200, 449, 100, 4200000, 70, 0, 0)
+<7>[  612.080449]  (0)[126:kworker/0:1]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=420,res=46295,volt=191,vcri1=1653,res_prev=46482,res_next=44533,t_prev=42,t_next=43
+<7>[  612.080481]  (0)[126:kworker/0:1]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=369,res=58275,volt=234,vcri1=1653,res_prev=63167,res_next=50677,t_prev=35,t_next=40
+<6>[  612.080487]  (0)[126:kworker/0:1]CMS: cms_get_current_by_board_temp: primary(fast_chg_state=0),temp=420,get current_ma=1600
+<6>[  612.080494]  (0)[126:kworker/0:1]CMS: cms_get_current_by_board_temp: parallel(fast_chg_state=0),temp=369,get current_ma=0
+<6>[  612.080501]  (0)[126:kworker/0:1]CMS: cms_get_intell_charge_current: fcstate=0,primary_ma=1600,parallel_ma=0,current_ma=0,batt_scale=37,batt_cap_mah=4390
+<6>[  612.080508]  (0)[126:kworker/0:1]CMS: cms_check_intell_charge_current: fb on primary:1600, pri_temp:420, parallel:0, par_temp:369, scale:37, fast_chg_state=0
+<6>[  612.080514]  (0)[126:kworker/0:1]CMS: cms_update_fastchg_alloc: primary_fastchg_ma=1600,parallel_fastchg_ma=0
+<7>[  612.080522]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: INTELL_CHARGE,6 same vote on of val=37
+<7>[  612.080526]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: INTELL_CHARGE,6 Ignoring similar vote on of val=37
+<4>[  612.080529]  (0)[126:kworker/0:1]CMS: cms_check_fixed_charge_current: fixed scale isn't enabled!
+<4>[  612.080534]  (0)[126:kworker/0:1]CMS: cms_check_fbon_charge_current: fbon scale isn't enabled!
+<4>[  612.080539]  (0)[126:kworker/0:1]CMS: cms_check_switch_charge_current: switch scale isn't enabled!
+<7>[  612.080546]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: WEIXIN_CALLING_EVENT,4 same vote off of val=0
+<7>[  612.080550]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: WEIXIN_CALLING_EVENT,4 Ignoring similar vote off of val=0
+<7>[  612.080553]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: WEIXIN_CALLING_EVENT,1 same vote off of val=0
+<7>[  612.080557]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: WEIXIN_CALLING_EVENT,1 Ignoring similar vote off of val=0
+<6>[  612.080560]  (0)[126:kworker/0:1]CMS: cms_check_calling_charge_current: stop calling scale
+<7>[  612.080567]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: CALLING_EVENT,5 same vote off of val=0
+<7>[  612.080570]  (0)[126:kworker/0:1]VOTER: vote: USER_IBAT: CALLING_EVENT,5 Ignoring similar vote off of val=0
+<7>[  612.080574]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: CALLING_EVENT,2 same vote off of val=0
+<7>[  612.080577]  (0)[126:kworker/0:1]VOTER: vote: USER_INPUT: CALLING_EVENT,2 Ignoring similar vote off of val=0
+<4>[  612.080580]  (0)[126:kworker/0:1]CMS: cms_check_factory_mode_charge_current: factory mode isn't enabled!
+<3>[  612.080587]  (0)[126:kworker/0:1]CMS: cms_check_fastchg_current: usb_type=4,!DCP || !HVDCP
+<6>[  612.080599]  (0)[126:kworker/0:1]CMS: cms_main_work: vbat=4365,continue_count=58,nr_work=57,fb_on=1,temp=358,chg_status=4,usb_type=4,chg_volt_v=4600,chg_scheme=3,intell_result_ma[1600,0]input_scale(NORMAL_CHARGE)=100,batt_scale(INTELL_CHARGE)=37,batid=2,health=0x0,batt_soc=100,bsptest=0,fast_chg_state=0,engine=0
+<3>[  612.121209]  (2)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  612.214075]  (2)[623:HwBinder:504_2]disp ddp_clk_prepare_enable mtcmos refcnt 0x1
+<3>[  612.271168]  (2)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[  612.322571]  (1)[117:kworker/u16:1][Thermal/TC/TA][wakeup_ta_algo] status: 0x1000
+<5>[  612.322619]  (1)[117:kworker/u16:1][Thermal/TZ/BTS]T_AP=42000
+<6>[  612.374626]  (0)[248:disp_idlemgr]disp ddp_clk_disable_unprepare mtcmos refcnt 0x0
+<6>[  612.388458]  (0)[623:HwBinder:504_2]disp ddp_clk_prepare_enable mtcmos refcnt 0x1
+<4>[  612.418625] -(1)[343:kworker/u16:5]mt635x_auxadc_read_raw: 4 callbacks suppressed
+<6>[  612.418637]  (1)[343:kworker/u16:5]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x603, adc_result=676
+<3>[  612.421266]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  612.486761]  (3)[248:disp_idlemgr]disp ddp_clk_disable_unprepare mtcmos refcnt 0x0
+<3>[  612.571221]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  612.578645]  (1)[343:kworker/u16:5]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x676, adc_result=1453
+<7>[  612.578907]  (1)[343:kworker/u16:5]BATTERY_LIB: battery_lib_get_tbat: tbat=357,res=[61111,61111],ntc_volt=[1456,1453],vol_cali=3,fg_r_value=50,fg_meter_res_value=100,
+<3>[  612.721222]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[  612.866257]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <33 63 0 0 33 33 63 0 0 >
+<5>[  612.866277]  (0)[126:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <32 63 0 0 33 32 63 0 0 >
+<3>[  612.871213]  (1)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  612.969792]  (1)[1366:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<6>[  612.969809]  (1)[1366:watchdog][Hang_Detect] hang_detect enabled 10
+<6>[  613.013266]  (0)[623:HwBinder:504_2]disp ddp_clk_prepare_enable mtcmos refcnt 0x1
+<3>[  613.021168]  (2)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<3>[  613.171198]  (0)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<5>[  613.318675]  (2)[609:mtkPowerMsgHdl][Power/PPM] (0x10)(-1)(0)(0-7)(15)(0)(6)(6) (15)(3)(2)(2) 
+<3>[  613.321238]  (0)[203:chre_kthread]<ALS/PS> als_extension_data_report_t als_data: 0 0 0 0 0 id:18 angle:0 -1 1 motion:0
+<6>[  613.338701]  (2)[2855:Timer-0]CMS: cms_health_convert_warning: cms health convert warning=0x0,health=0x0
+<6>[  613.346255]  (1)[244:hang_detect][Hang_Detect] hang_detect thread counts down 10:10, status 1.
+<6>[  613.346410]  (1)[244:hang_detect][Hang_Detect] system_server found pid:1342.
+<5>[  613.346474]  (2)[290:kworker/u16:4][Thermal/TZ/BTS]T_AP=42000
+<6>[  613.346624]  (1)[343:kworker/u16:5]mt635x-auxadc mt635x-auxadc: name:VGPU_TEMP, channel=4, adc_out=0x5be, adc_result=645
+<6>[  613.346987]  (1)[5:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:VPROC_TEMP, channel=4, adc_out=0x5c0, adc_result=646
+<6>[  613.348259]  (2)[290:kworker/u16:4]mt635x-auxadc mt635x-auxadc: name:VCORE_TEMP, channel=4, adc_out=0x5c6, adc_result=649

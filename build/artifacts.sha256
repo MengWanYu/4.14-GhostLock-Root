@@ -1,0 +1,5 @@
+9a9ab12d4db52580a8da57b850ad5ed4c572cfbdd6e04e9c5ce07922fbe5deaf *smoketest/hello.ko
+9a9ab12d4db52580a8da57b850ad5ed4c572cfbdd6e04e9c5ce07922fbe5deaf *smoketest/hello-target-vermagic.ko
+6c44fa1f565b36061db9ab57b960098214ab7585c88e764112e3c37e78df6c19 *smoketest/hello-plain-4.14.186.ko
+65435a3dd5edbaaca24b55ca266acb3bc922b42b24fea1e7bf3d50e6d78b7253 *smoketest/undef/undef.ko
+2d901e0c345cb58cb93611694a9cc60ca9e70140d670791ce219fb4ba3786b00 *linux-4.14.186/include/generated/autoconf.h

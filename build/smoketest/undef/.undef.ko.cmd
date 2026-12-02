@@ -1,0 +1,1 @@
+cmd_/g/Brands/vivo/Y系列/y7s-adapt/build/smoketest/undef/undef.ko := ld.lld -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  -o /g/Brands/vivo/Y系列/y7s-adapt/build/smoketest/undef/undef.ko /g/Brands/vivo/Y系列/y7s-adapt/build/smoketest/undef/undef.o /g/Brands/vivo/Y系列/y7s-adapt/build/smoketest/undef/undef.mod.o ;  true

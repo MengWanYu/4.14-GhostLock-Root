@@ -1,0 +1,1 @@
+cmd_/g/Brands/vivo/Y系列/y7s-adapt/build/mod-p117/p117.ko := ld.lld -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  -o /g/Brands/vivo/Y系列/y7s-adapt/build/mod-p117/p117.ko /g/Brands/vivo/Y系列/y7s-adapt/build/mod-p117/p117.o /g/Brands/vivo/Y系列/y7s-adapt/build/mod-p117/p117.mod.o ;  true

@@ -1,0 +1,36 @@
+--- patches/memcpy.S.orig	2026-11-27 08:59:12.429279000 +0800
++++ linux-4.14.186/arch/arm64/lib/memcpy.S	2026-11-27 08:57:48.638277800 +0800
+@@ -68,7 +68,8 @@
+ 	stp \ptr, \regB, [\regC], \val
+ 	.endm
+ 
+-	.weak memcpy
++/* y7s-adapt: LLVM IAS 拒绝 binding 从 weak 变 STB_GLOBAL（GNU as 放行）。
++ * KASAN 未开，无运行期替换者，摘掉 .weak 行即可。 */
+ ENTRY(__memcpy)
+ ENTRY(memcpy)
+ #include "copy_template.S"
+--- patches/memmove.S.orig	2026-11-27 08:59:19.633280100 +0800
++++ linux-4.14.186/arch/arm64/lib/memmove.S	2026-11-27 08:58:06.197466300 +0800
+@@ -57,7 +57,8 @@
+ D_l	.req	x13
+ D_h	.req	x14
+ 
+-	.weak memmove
++/* y7s-adapt: LLVM IAS 拒绝 binding 从 weak 变 STB_GLOBAL（GNU as 放行）。
++ * KASAN 未开，无运行期替换者，摘掉 .weak 行即可。 */
+ ENTRY(__memmove)
+ ENTRY(memmove)
+ 	cmp	dstin, src
+--- patches/memset.S.orig	2026-11-27 08:59:25.525279300 +0800
++++ linux-4.14.186/arch/arm64/lib/memset.S	2026-11-27 08:58:21.094280000 +0800
+@@ -54,7 +54,8 @@
+ tmp3w		.req	w9
+ tmp3		.req	x9
+ 
+-	.weak memset
++/* y7s-adapt: LLVM IAS 拒绝 binding 从 weak 变 STB_GLOBAL（GNU as 放行）。
++ * KASAN 未开，无运行期替换者，摘掉 .weak 行即可。 */
+ ENTRY(__memset)
+ ENTRY(memset)
+ 	mov	dst, dstin	/* Preserve return value.  */

@@ -1,0 +1,1 @@
+cmd_/g/Brands/vivo/Y系列/y7s-adapt/build/p85/p85_smoke.ko := ld.lld -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  -o /g/Brands/vivo/Y系列/y7s-adapt/build/p85/p85_smoke.ko /g/Brands/vivo/Y系列/y7s-adapt/build/p85/p85_smoke.o /g/Brands/vivo/Y系列/y7s-adapt/build/p85/p85_smoke.mod.o ;  true

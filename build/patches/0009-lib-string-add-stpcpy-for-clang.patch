@@ -1,0 +1,22 @@
+--- patches/lib-string.c.orig	2026-11-27 09:34:50.954088600 +0800
++++ linux-4.14.186/lib/string.c	2026-11-27 09:34:27.433586700 +0800
+@@ -96,6 +96,19 @@
+ EXPORT_SYMBOL(strcpy);
+ #endif
+ 
++#ifndef __HAVE_ARCH_STPCPY
++/* y7s-adapt: 4.14.186 的 tty_io.c(show_cons_active) 用 stpcpy；gcc 会在
++ * aarch64 上内联展开，clang 不展开导致 vmlinux 链接 undefined symbol。
++ * 本实现照抄 mainline lib/string.c（4.15+ 引入），行为等价。 */
++char *stpcpy(char *dest, const char *src)
++{
++	while ((*dest++ = *src++) != '\0')
++		/* nothing */;
++	return --dest;
++}
++EXPORT_SYMBOL(stpcpy);
++#endif
++
+ #ifndef __HAVE_ARCH_STRNCPY
+ /**
+  * strncpy - Copy a length-limited, C-string

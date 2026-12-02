@@ -1,0 +1,19 @@
+--- patches/certs-Makefile.orig	2026-11-27 08:14:12.831280700 +0800
++++ linux-4.14.186/certs/Makefile	2026-11-27 07:20:26.874510600 +0800
+@@ -25,8 +25,16 @@
+       cmd_extract_certs  = scripts/extract-cert $(2) $@ || ( rm $@; exit 1)
+ 
+ targets += x509_certificate_list
++# y7s-adapt: SKIP_HOST_EXTRACT_CERT=1 时 extract-cert 宿主工具不编（MSYS2 OpenSSL 4.x 无 ENGINE API）。
++# 设备 config 的 SYSTEM_TRUSTED_KEYS 为空串，此时直接落一个空列表文件（与 vendor 内核产物等价），
++# 避免全量 vmlinux 构建卡在 "No rule to make target scripts/extract-cert"。
++ifneq ($(SKIP_HOST_EXTRACT_CERT),)
++$(obj)/x509_certificate_list:
++	touch $@
++else
+ $(obj)/x509_certificate_list: scripts/extract-cert $(SYSTEM_TRUSTED_KEYS_SRCPREFIX)$(SYSTEM_TRUSTED_KEYS_FILENAME) FORCE
+ 	$(call if_changed,extract_certs,$(SYSTEM_TRUSTED_KEYS_SRCPREFIX)$(CONFIG_SYSTEM_TRUSTED_KEYS))
++endif
+ endif # CONFIG_SYSTEM_TRUSTED_KEYRING
+ 
+ clean-files := x509_certificate_list .x509.list

@@ -1,0 +1,51 @@
+=== 2026-11-26T14:10:55Z system-mode fingerprint ===
+ro.product.model=vivo 1907
+ro.product.device=1907N
+ro.product.name=1907N
+ro.product.manufacturer=vivo
+ro.build.fingerprint=vivo/1907N/1907N:11/RP1A.200720.012/compiler1022200916:user/release-keys
+ro.build.display.id=RP1A.200720.012 release-keys
+ro.build.version.release=11
+ro.build.version.sdk=30
+ro.build.version.security_patch=2021-11-01
+ro.build.date=Tue Oct 22 20:09:16 CST 2024
+ro.build.type=user
+ro.build.tags=release-keys
+ro.vivo.os.name=Funtouch
+ro.vivo.os.version=11.5
+ro.vivo.product.model=PD1913F_EX
+ro.vivo.product.solution=MTK
+ro.boot.hardware=mt6768
+ro.boot.veritymode=enforcing
+ro.boot.vbmeta.device_state=unlocked
+ro.boot.verifiedbootstate=orange
+ro.boot.bootreason=reboot
+ro.boot.serialno=<DEV_SERIAL>
+ro.serialno=<DEV_SERIAL>
+ro.secure=1
+ro.debuggable=0
+ro.adb.secure=1
+--- runtime ---
+uname=Linux localhost 4.14.186-g42c8c426e-dirty #1 SMP PREEMPT Tue Oct 22 20:25:10 CST 2024 aarch64
+id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+selinux=Enforcing
+uptime=829.98 5665.33
+boot_id=ca6c6d2b-5a3c-4c28-ae8d-27d134c60806
+--- storage ---
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/block/mmcblk0p41 106G  315M  105G   1% /data/user/0
+/dev/fuse             105G  459M  105G   1% /storage/emulated
+--- cmdline verity/avb ---
+cat: /proc/cmdline: Permission denied
+--- su/root probe ---
+
+--- hardware ---
+MemTotal=MemTotal:        5883780 kB
+cpu=Hardware	: MT6768V/CA
+cores=8
+wm_size=Physical size: 1080x2340
+wm_density=Physical density: 480
+battery=  board temp status: 0   status: 5   level: 100 
+--- mounts of interest ---
+/dev/block/dm-2 on /vendor type ext4 (ro,seclabel,relatime)
+/dev/block/mmcblk0p41 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,discard,noauto_da_alloc,inlinecrypt,resgid=1065,errors=panic,data=ordered)
