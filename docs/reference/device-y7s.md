@@ -37,8 +37,8 @@
 
 ## 固件指纹
 
-- [`../device/y7s-system-fingerprint.txt`](../device/y7s-system-fingerprint.txt)
-- [`../device/y7s-recovery-fingerprint.txt`](../device/y7s-recovery-fingerprint.txt)
+- [`../device/y7s-system-fingerprint.txt`](../../device/y7s-system-fingerprint.txt)
+- [`../device/y7s-recovery-fingerprint.txt`](../../device/y7s-recovery-fingerprint.txt)
 
 ## 已知限制
 

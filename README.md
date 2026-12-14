@@ -150,14 +150,22 @@ The manager path is the one that produces root.
 - `escape_with_root_profile()` begins with `if (cred->euid.val == 0) { "Already root, don't escape!" }`.
   A process that already holds a modified `cred` will not have `real_cred` corrected by KernelSU.
 
-See [`docs/PITFALLS.md`](docs/PITFALLS.md) for the full catalogue.
+See [`docs/reference/pitfalls.md`](docs/reference/pitfalls.md) for the full catalogue.
 
 ### Where to start
 
-Read in this order: [`SAFETY.md`](SAFETY.md), [`docs/PITFALLS.md`](docs/PITFALLS.md),
-[`docs/GUIDE-4.14-ADAPT.md`](docs/GUIDE-4.14-ADAPT.md), then
-[`docs/DEVICE-Y7S.md`](docs/DEVICE-Y7S.md) to map your own device.
-[`docs/AGENT-PLAYBOOK.md`](docs/AGENT-PLAYBOOK.md) covers delegating the work to an agent.
+The documentation is organised as a nine-stage walkthrough. Each stage produces the input for
+the next one, so read them in order:
+
+**[docs/README.md](docs/README.md)** — the documentation map: what to read, in what order,
+and which parts are reference material.
+
+```
+01 environment → 02 recon → 03 bootstrap → 04 module build → 05 module load
+   → 06 root shell → 07 KernelSU → 08 SELinux → 09 verification
+```
+
+Read [`SAFETY.md`](SAFETY.md) before the first device session.
 
 ### Repository layout
 
@@ -300,14 +308,20 @@ KernelSU 在开机过程中由 init 执行 `/data/adb/ksud`，共四处；KSU �
   `if (cred->euid.val == 0) { "Already root, don't escape!" }`。
   已持有修改后 `cred` 的进程，KernelSU 不会为其修正 `real_cred`。
 
-完整清单见 [`docs/PITFALLS.md`](docs/PITFALLS.md)。
+完整清单见 [`docs/reference/pitfalls.md`](docs/reference/pitfalls.md)。
 
 ### 从哪开始
 
-按此顺序阅读：[`SAFETY.md`](SAFETY.md)、[`docs/PITFALLS.md`](docs/PITFALLS.md)、
-[`docs/GUIDE-4.14-ADAPT.md`](docs/GUIDE-4.14-ADAPT.md)，然后对照
-[`docs/DEVICE-Y7S.md`](docs/DEVICE-Y7S.md) 把自己的机型参数测出来。
-把工作交给 agent 的话，见 [`docs/AGENT-PLAYBOOK.md`](docs/AGENT-PLAYBOOK.md)。
+文档按九个阶段组织成一条链，每一阶段的产出就是下一阶段的输入，请按顺序读：
+
+**[docs/README.md](docs/README.md)** —— 文档地图：读什么、按什么顺序、哪些是参考资料。
+
+```
+01 环境 → 02 静态侦察 → 03 引导链 → 04 LKM 构建 → 05 模块装载
+   → 06 真 root → 07 KernelSU → 08 SELinux → 09 验收
+```
+
+第一次上机前先读 [`SAFETY.md`](SAFETY.md)。
 
 ### 目录结构
 

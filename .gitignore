@@ -41,3 +41,4 @@ build/ksu-src/*_syms.txt
 build/pslice_*.txt
 build/slice_*.txt
 dist/
+.env.local
