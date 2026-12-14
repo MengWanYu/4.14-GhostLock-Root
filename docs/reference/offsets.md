@@ -1,49 +1,51 @@
 # 参考：偏移量与几何
 
-> 参考手册 ｜ 用于 [02 静态侦察](../guide/02-recon.md) 填表。换机型必须重测。
-> 本页数值来自参考机型（见 [参考机型](./device-y7s.md)），**不可直接套用到其他设备**。
+> 参考手册 ｜ 用于 [02 静态侦察](../guide/02-recon.md) 填表。**换机型必须重测，不可互相套用。**
+>
+> 两台参考机型的取值并列给出，方便对照。两家的结构体都被 OEM 重排过。
 
-## 一、必须先测的量
-
-| 项 | 用途 | 测法 | 参考机型取值 |
+| 机型 | 平台 | 系统 | 常数文件 |
 |---|---|---|---|
-| 内核基址（slide=0） | 一切地址的基准 | `vmlinux` 程序头 `p_vaddr` | `0xffffff8008080000` |
-| 符号基准 | 烘绝对地址的锚点 | 取一个固定符号的静态地址 | `0xffffff8009eaa630` |
-| `task->cred` | 提权写点 | 反编译 `commit_creds` | `task + 0x640` |
-| `task->real_cred` | 完整 root 判据 | 同上（`commit_creds` 同时写两个） | `task + 0x800` |
-| `struct module.init` | 模块装载 | 反编译模块初始化路径 | `0x160`（donor 树为 `0x150`） |
-| `thread_info.flags` | 清 `TIF_SECCOMP` | 反编译 `syscall_trace_enter` | `task + 0x0` |
-| `seccomp.mode` / `filter` | 同上 | 反编译 `__secure_computing` | `+0x890` / `+0x898` |
-| `rq->curr` | 运行队列反查当前 task | 反编译 `__schedule` | 4.14 通用 `+0xB70`，percpu 布局需实测 |
-| `task->files` | task → files | 反编译 `exit_files` | 见参考机型 |
-| `files->fdt` / `fdarr` | files → 描述符表 | 反编译 `__alloc_fd`、`do_dup2` | `+0x20` / `+0x08` |
-| `struct file` 布局 | 伪造 fops | `do_dentry_open` / `__fput` | dentry`+0x18` inode`+0x20` f_op`+0x28` |
-| pidhash 表地址与常数 | pid → task | `find_task_by_pid`、`alloc_pid` | jhash 族，常数须从本内核抄 |
-| SELinux state | 关闭 SELinux | `selinux_enforcing` 符号 | state qword bit8，页内 `+0x900` |
-| futex 几何 | 扫描器参数 | `futex_init` | hashsize 2048 / mask `0x7FF` |
+| Y7s（PD1913F） | MT6768 | Android 11 | [偏移表下文](#一结构偏移) |
+| X70（PD2133） | MT6893 | Android 11（OS1） | [`src/target_x70.h`](../../src/target_x70.h) |
 
-## 二、双路径复核
+## 一、结构偏移
 
-每一项都要两个独立来源，一致才算定：
+| 项 | 测法 | Y7s | X70 |
+|---|---|---|---|
+| 内核基址（slide=0） | `vmlinux` 程序头 `p_vaddr` | `0xffffff8008080000` | `0xffffff8008080000` |
+| 符号基准 | 取一个固定符号的静态地址 | `0xffffff8009eaa630` | — |
+| `task->cred` | 反编译 `commit_creds` | `task + 0x640` | 约 `+0x618`（原文标注以实测为准） |
+| `task->real_cred` | 同上（`commit_creds` 同时写两个） | `task + 0x800` | 未单列 |
+| `task->files` | 反编译 `exit_files` | 见 [X70 页](./device-x70.md) | `+0x818` |
+| `files->fdt` | 反编译 `__alloc_fd` | `+0x20` | `+0x20` |
+| `fdt->fd` | 同上 | `+0x08` | `+0x08` |
+| `struct file` dentry | `do_dentry_open` / `__fput` | `+0x18` | `+0x18` |
+| `struct file` f_inode | 同上 | `+0x20` | `+0x20` |
+| `struct file` f_op | 同上 | `+0x28` | `+0x28` |
+| `struct module.init` | 反编译模块初始化路径 | `0x160`（donor 树 `0x150`） | 待测 |
+| `thread_info.flags` | `syscall_trace_enter` | `task + 0x0` | 待测 |
+| `seccomp.mode` / `filter` | `__secure_computing` | `+0x890` / `+0x898` | 待测 |
+| `rq->curr` | `__schedule` | `+0xB70`（percpu，需实测） | `+0xB70`（percpu，需实测） |
+| SELinux state 页 | `selinux_enforcing` 符号 | 待补 | `+0x900`，bit8 为 enforce |
+| pidhash golden | `find_task_by_pid` / `alloc_pid` | 待补 | `0x61C8864680B583EB` |
 
-```
-静态：反编译推出 →
-运行时：从设备读回   →
-两者比对
-```
+## 二、栈窗几何
 
-运行时读回的常用手段：
+`S0` = syscall wrapper 入栈后的 SP，深度向下增长。
 
-```bash
-# 结构体字段读回（用 daemon 的 cat 或自建探针模块）
-# S 表达式：读 /proc/<pid>/status 的 Uid 行验证 real_cred
-```
+| 项 | Y7s | X70 |
+|---|---|---|
+| stamp 载体落点 | 待补 | `S0-0x2A0`（greqs，264B 拷贝） |
+| futex `q` | 待补 | `S0-0x258`（大小 `0x70`） |
+| `rt_mutex_waiter` | 待补 | `S0-0x210`（大小 `0x48`） |
+| `hb` 指针槽 | 待补 | `S0-0x1E8` |
+| 窗口边界 | 待补 | `[S0-0x2A0, S0-0x198)` |
 
-## 三、栈窗几何
+X70 的 `rt_waiter` 存在一处源码内不一致：头部注释写 `0x1E0`，`#define` 是 `0x210`，差 `0x30`。
+以实测为准，详见 [X70 页](./device-x70.md#已知不一致)。
 
-原语依赖的栈上落点，是本仓最容易算错的地方。
-
-### 重推步骤
+### 重推步骤（与机型无关）
 
 1. **选载体 syscall**。条件：拷贝源 `0x10..0x108` 区可全控、走 `copy_from_user`、
    目标在执行栈。
@@ -51,40 +53,57 @@
 3. **与 futex 残留几何比对**。窗口与 waiter 域必须全内含且互不越界。
 4. **pstore 定位法验证**。首轮故意 stamp 一段 `0xAA`，崩溃后按特征串反推真实落点。
 
-### 参考机型的几何
-
-```
-载体落点   dst = S0 - 0x2A0     （S0 = syscall wrapper 入栈后 SP）
-futex 残留 q       @ S0 - 0x258
-           rt_waiter @ S0 - 0x210
-           hb        @ S0 - 0x1E8
-窗口边界    [S0-0x2A0, S0-0x198)
-```
-
 ### 两个必踩的坑
 
 | 坑 | 表现 | 防法 |
 |---|---|---|
 | 帧和少加一个 `STP` | 写入偏 `0x60`，落进相邻帧 | 逐帧记账，双路径复核 |
-| in-frame 偏移忘回加 | 同样偏移，症状相同 | 每个字段都写清是 frame 相对还是 SP 相对 |
+| in-frame 偏移忘回加 | 同样的偏移，症状相同 | 每个字段写清是 frame 相对还是 SP 相对 |
 
-## 四、KASLR slide
+## 三、X70 的原语链常数
+
+`src/target_x70.h` 里按组定义，摘要见 [X70 页](./device-x70.md#常数分组)：
+
+| 组 | 数量级 | 示例 |
+|---|---|---|
+| waiter 字段偏移 | 7 个 | `GREQS_TO_RT_BASE 0x90`、`..._TASK 0xC0` |
+| misc 桥挂载点 | 4 个 | `MISC_LIST_HEAD`、`DYNAMICMINORS` |
+| vivo fops 布局 | 7 个 | `VIVO_FOPS_OPEN 0x60`、`..._RELEASE 0x68` |
+| 可用符号 | 5 个 | `ASHMEM_FOPS`、`CONFIGFS_READ_FILE` |
+
+## 四、双路径复核
+
+每一项都要两个独立来源，一致才算定：
+
+```
+静态：反编译推出 →
+运行时：从设备读回 →
+两者比对
+```
+
+运行时的最低要求：
+
+```bash
+# real_cred 是否正确（Uid 行读的是 real_cred，不是 cred）
+cat /proc/<pid>/status | grep '^Uid:'
+```
+
+## 五、KASLR slide
 
 ```
 slide_base = 内核基址 + slide
 delta      = slide_base - 符号基准（slide=0 时的值）
 ```
 
-`delta` 就是 `tools/und_abs.py --slide` 要的参数。
+`delta` 就是 `tools/und_abs.py --slide` 的参数。
+**slide 只在单次开机内有效**，装载前用 `/proc/uptime` 核对设备没重启过。
 
-**slide 只在单次开机内有效。** 装载前用 `/proc/uptime` 核对设备没重启过。
-
-## 五、换机型的顺序
+## 六、换机型的顺序
 
 ```
 1. 解包本机 boot，拿 vmlinux
-2. 按上表逐项测，填新表
-3. 用新旧表对比，找出「结构体被 OEM 重排」的项
+2. 按第一张表逐项测，填新列
+3. 与两台参考值对比，找出被 OEM 重排的项
 4. 重排的项优先用运行时读回确认
-5. 把结果写进本目录，别留在聊天记录里
+5. 结果写进本文件，别留在聊天记录里
 ```

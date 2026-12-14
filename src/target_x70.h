@@ -1,4 +1,4 @@
-/* target_x70.h — X70 (PD2135, 4.14.186, MT6893) exploit geometry constants
+/* target_x70.h — X70 (PD2133, 4.14.186, MT6893) exploit geometry constants
  *
  * SOURCE OF TRUTH: X70-ANALYSIS.md §12/§13 (work repo), all values re-verified
  * in-session via IDA MCP unless marked otherwise. Zero constants inherited from

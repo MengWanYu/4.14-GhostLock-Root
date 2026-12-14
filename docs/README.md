@@ -43,6 +43,7 @@ docs/
 | [崩溃取证](./reference/errors.md) | 设备崩了、卡 PreLoader、无线重启 |
 | [脚本清单](./reference/scripts.md) | 想找「哪条命令对应哪个阶段」 |
 | [参考机型](./reference/device-y7s.md) | 对照自己的机型参数 |
+| [参考机型 X70](./reference/device-x70.md) | 原语链的原始验证平台，方法与几何常数的出处 |
 
 ## 附录
 

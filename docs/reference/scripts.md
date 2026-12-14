@@ -20,13 +20,15 @@
 
 ## 参考机型专用
 
-这些脚本带 X70 / 参考机型的强绑定常数，换机型要重测后再用。
+这些脚本绑定 **X70 的几何常数**（`src/target_x70.h`）。换机型必须先把常数换成
+目标机型实测值，否则落点是错的。参考机型参数见
+[X70](./device-x70.md)。
 
-| 脚本 | 用途 |
-|---|---|
-| `g4rpc.py` | 原语通道的 RPC 助手 |
-| `run58l_chainB.py` | 完整链配方（NOSUID 清除 / 补丁 / holder / 结构链 / 写测试） |
-| `run58l_disktruth.py` | 盘面真相核对 + 全量 md5 门 |
+| 脚本 | 依赖的常数 | 用途 |
+|---|---|---|
+| `g4rpc.py` | `target_x70.h` 全部 | 原语通道的 RPC 助手 |
+| `run58l_chainB.py` | futex 残留几何 + greqs 载体 + misc 桥 | 完整链配方（NOSUID 清除 / 补丁 / holder / 结构链 / 写测试） |
+| `run58l_disktruth.py` | 无（读盘面） | 盘面真相核对 + 全量 md5 门 |
 | `run58l_rollback.py` | 应急回滚 |
 | `run_experiment.sh` | 单实验封装 |
 | `p104_park.sh` | 屏蔽模块目录的挡板脚本 |
