@@ -170,10 +170,13 @@ Read [`SAFETY.md`](SAFETY.md) before the first device session.
 ### Repository layout
 
 ```
+docs/      guide/     nine-stage walkthrough, read in order
+           reference/ lookup material: offsets, scripts, artifacts, pitfalls
+           appendix/  agent playbook, original long-form guide
 src/       kernel-space sources: R/W primitive, credential handling, measurement
 tools/     static analysis and kernel-module patch toolkit
 scripts/   host-side recipes: chain driver, module build, bridge client
-docs/      adaptation guide, errata, pitfalls catalogue, agent playbook
+           archive/   superseded iterations, kept for reference only
 device/    firmware fingerprints
 kernel/    kernel configuration used for measurement
 build/     build environment definitions and source patches
@@ -326,10 +329,13 @@ KernelSU 在开机过程中由 init 执行 `/data/adb/ksud`，共四处；KSU �
 ### 目录结构
 
 ```
+docs/      guide/     九个阶段的主线教程，按顺序读
+           reference/ 查阅型资料：偏移量、脚本清单、产物复用、坑位
+           appendix/  委派手册、原始长文
 src/       内核态源码：读写原语、凭据处理、量测
 tools/     静态分析与内核模块修补工具集
 scripts/   host 侧配方：链驱动、模块构建、桥客户端
-docs/      适配指南、勘误、坑位清单、agent 手册
+           archive/   历史迭代版本，仅供查阅
 device/    固件指纹
 kernel/    测量所用内核配置
 build/     构建环境定义与源码补丁
